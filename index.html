@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RR vs RCB · IPL 2026 · War Room M3</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Space+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0705;--s1:#120E0A;--s2:#1A1410;--s3:#231C16;--s4:#2C241C;
+  --b:rgba(255,220,150,0.08);--b2:rgba(255,220,150,0.14);--b3:rgba(255,220,150,0.25);
+  --rcb:#E8341A;--rcb2:#FF6B47;--rcbm:rgba(232,52,26,0.15);
+  --rr:#3B82F6;--rr2:#7CB9FF;--rrm:rgba(59,130,246,0.15);
+  --gold:#D4A843;--gold2:#F0C866;
+  --t1:rgba(255,240,210,0.96);--t2:rgba(255,232,185,0.76);--t3:rgba(255,224,160,0.50);--t4:rgba(255,220,150,0.08);
+  --ok:#2ECC71;--warn:#F39C12;--err:#E74C3C;
+  --mono:'Space Mono',monospace;--head:'Barlow Condensed',sans-serif;
+}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity:0.4;mix-blend-mode:overlay}
+body{background:var(--bg);color:var(--t1);font-family:var(--head);font-size:12px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.app{min-height:100vh;position:relative;
+  background:radial-gradient(ellipse 60% 45% at 5% 0%,rgba(59,130,246,0.18) 0%,transparent 55%),
+             radial-gradient(ellipse 60% 45% at 95% 0%,rgba(232,52,26,0.18) 0%,transparent 55%),
+             radial-gradient(ellipse 80% 60% at 50% 100%,rgba(212,168,67,0.08) 0%,transparent 60%),var(--bg)}
+.app::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,220,150,0.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,220,150,0.025) 1px,transparent 1px);background-size:48px 48px}
+
+/* ══ HEADER ══ */
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--b2);position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent);
+  transform:skewX(-8deg);pointer-events:none}
+.th{padding:22px 24px 18px;position:relative;overflow:hidden;animation:fadeUp 0.6s ease both}
+.th::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.th::before{content:'';position:absolute;width:40px;height:40px;border:1px solid;opacity:0.12}
+.th.rr{background:linear-gradient(135deg,rgba(59,130,246,0.12) 0%,rgba(59,130,246,0.02) 50%,transparent 100%);
+  border-right:1px solid var(--b);animation-delay:0.1s}
+.th.rr::after{background:linear-gradient(90deg,var(--rr),var(--rr2),rgba(59,130,246,0))}
+.th.rr::before{bottom:12px;right:16px;border-color:var(--rr2);border-top:none;border-left:none}
+.th.rcb{background:linear-gradient(225deg,rgba(232,52,26,0.12) 0%,rgba(232,52,26,0.02) 50%,transparent 100%);
+  border-left:1px solid var(--b);text-align:right;animation-delay:0.2s}
+.th.rcb::after{background:linear-gradient(270deg,var(--rcb),var(--rcb2),rgba(232,52,26,0))}
+.th.rcb::before{bottom:12px;left:16px;border-color:var(--rcb2);border-top:none;border-right:none}
+
+/* Big team name — gradient text matching original .tc */
+.tc{font-family:var(--head);font-size:68px;font-weight:900;line-height:0.9;letter-spacing:1px}
+.rr .tc{color:transparent;background:linear-gradient(135deg,var(--rr2) 0%,var(--rr) 60%,#1A3A8B 100%);
+  -webkit-background-clip:text;background-clip:text}
+.rcb .tc{color:transparent;background:linear-gradient(135deg,var(--rcb2) 0%,var(--rcb) 60%,#8B1A0A 100%);
+  -webkit-background-clip:text;background-clip:text}
+.tn{font-family:var(--mono);font-size:8px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px}
+.sysid{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.22em;margin-bottom:10px;text-transform:uppercase}
+
+/* Stats grid below team name */
+.tst{display:flex;gap:18px;margin-top:14px}
+.rcb .tst{justify-content:flex-end}
+.tsb{display:flex;flex-direction:column;gap:3px}
+.rcb .tsb{align-items:flex-end}
+.tsl{font-family:var(--mono);font-size:6px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase}
+.tsv{font-family:var(--head);font-size:18px;font-weight:800;letter-spacing:1px;color:var(--t1);line-height:1}
+.tsv.a{color:var(--ok)}
+.tsv.rr{color:var(--rr2)}
+.tsv.rb{color:var(--rcb2)}
+
+/* Last 5 form dots */
+.form-row{display:flex;gap:4px;margin-top:10px}
+.rcb .form-row{justify-content:flex-end}
+.fw{width:20px;height:20px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;font-weight:700}
+.fw.w{background:rgba(46,204,113,0.2);color:var(--ok);border:1px solid rgba(46,204,113,0.3)}
+.fw.l{background:rgba(231,76,60,0.15);color:var(--err);border:1px solid rgba(231,76,60,0.25)}
+
+/* Injury badges */
+.inj-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.rcb .inj-row{justify-content:flex-end}
+.inj{font-family:var(--mono);font-size:7px;padding:2px 7px;border-radius:2px}
+.i-out{background:rgba(231,76,60,0.15);color:#FF8080;border:1px solid rgba(231,76,60,0.25)}
+.i-ok{background:rgba(46,204,113,0.12);color:var(--ok);border:1px solid rgba(46,204,113,0.2)}
+.i-warn{background:rgba(243,156,18,0.15);color:var(--warn);border:1px solid rgba(243,156,18,0.25)}
+
+/* ══ CENTER COLUMN ══ */
+.ctr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 20px;gap:6px;min-width:140px}
+.vs{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:5px;color:var(--t3)}
+/* Vertical bar chart */
+.vbo{width:14px;height:60px;display:flex;flex-direction:column;border-radius:3px;overflow:hidden;border:1px solid var(--b2)}
+.vbr{background:linear-gradient(180deg,var(--rr2),var(--rr));transition:height 0.8s ease;flex-shrink:0}
+.vbs{background:linear-gradient(180deg,var(--rcb2),var(--rcb));transition:height 0.8s ease;flex-shrink:0}
+.cpct{font-family:var(--head);font-size:42px;font-weight:900;letter-spacing:2px;line-height:1;color:var(--rr2)}
+.mdt{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.1em;text-align:center;line-height:2}
+.cconf{font-family:var(--mono);font-size:6px;padding:3px 10px;border-radius:20px;letter-spacing:0.1em;border:1px solid}
+.cmod{color:var(--warn);border-color:rgba(243,156,18,0.4);background:rgba(243,156,18,0.08)}
+
+/* EXPLAINER STRIP */
+.explainer{display:flex;align-items:center;padding:8px 20px;gap:10px;border-bottom:1px solid var(--b);background:var(--s1)}
+.exp-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.exp-txt{font-family:var(--mono);font-size:8px;color:var(--t2);letter-spacing:0.04em}
+.exp-txt strong{color:var(--gold2)}
+.exp-sep{width:1px;height:12px;background:var(--b2);flex-shrink:0}
+.exp-sub{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.06em;white-space:nowrap}
+
+/* PROB BAR */
+.pbr{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:14px 20px 10px;border-bottom:1px solid var(--b2);align-items:center;background:var(--s1)}
+.pp{font-family:var(--head);font-size:32px;font-weight:900;letter-spacing:1px;line-height:1}
+.pp.r{color:var(--rr2)}.pp.b{color:var(--rcb2)}
+.pbr-mid{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.pbar{height:6px;background:var(--s4);border-radius:3px;overflow:hidden;display:flex}
+.pb-rr{background:linear-gradient(90deg,var(--rr),var(--rr2));transition:width 0.8s cubic-bezier(0.4,0,0.2,1)}
+.pb-rcb{background:linear-gradient(90deg,var(--rcb2),var(--rcb));transition:width 0.8s cubic-bezier(0.4,0,0.2,1)}
+.pbr-toggle{display:flex;align-items:center;justify-content:center;gap:12px}
+.ptog-opt{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:0.08em;cursor:pointer;transition:color 0.2s;color:var(--t3)}
+.ptog-opt.active-l{color:var(--warn)}
+.ptog-opt.active-r{color:var(--ok)}
+.ptog-track{width:38px;height:20px;border-radius:10px;background:var(--s4);border:1px solid var(--b2);cursor:pointer;position:relative;transition:background 0.2s}
+.ptog-track.on{background:rgba(46,204,113,0.15);border-color:rgba(46,204,113,0.3)}
+.ptog-thumb{width:12px;height:12px;border-radius:50%;background:var(--warn);position:absolute;top:3px;left:3px;transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.ptog-track.on .ptog-thumb{left:21px;background:var(--ok)}
+
+/* VERDICT */
+.vr{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;background:var(--s2);border-bottom:1px solid var(--b2)}
+.vt{font-family:var(--head);font-size:15px;font-weight:700;letter-spacing:3px;color:var(--gold2)}
+.cf{font-family:var(--mono);font-size:7px;font-weight:600;letter-spacing:0.15em;padding:3px 10px;border:1px solid;border-radius:20px}
+.ch{color:var(--ok);border-color:rgba(46,204,113,0.4);background:rgba(46,204,113,0.08)}
+.cm{color:var(--warn);border-color:rgba(243,156,18,0.4);background:rgba(243,156,18,0.08)}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--b2);overflow-x:auto;scrollbar-width:none;background:var(--s1);position:relative}
+.tabs::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--rr),var(--gold),var(--rcb));opacity:0.4}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.08em;color:var(--t3);
+  padding:13px 16px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;
+  margin-bottom:-1px;white-space:nowrap;transition:all 0.2s;text-transform:uppercase}
+.tab.active{color:var(--gold2);border-bottom-color:var(--gold);background:rgba(212,168,67,0.05)}
+.tab:hover:not(.active){color:var(--t2);background:rgba(255,220,150,0.03)}
+
+/* PANELS */
+.panel{display:none}.panel.active{display:block;animation:panelIn 0.3s cubic-bezier(0.16,1,0.3,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION */
+.sec{display:flex;align-items:center;gap:12px;padding:8px 20px;border-bottom:1px solid var(--b);background:var(--s1)}
+.stx{font-family:var(--mono);font-size:7px;font-weight:700;letter-spacing:0.22em;color:var(--gold2);white-space:nowrap}
+.sl{flex:1;height:1px;background:linear-gradient(90deg,var(--b2),transparent)}
+
+/* TOSS ROW */
+.toss-row{padding:10px 20px;border-bottom:1px solid var(--b);background:var(--s2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toss-lbl{font-family:var(--mono);font-size:8px;font-weight:600;color:var(--gold2);letter-spacing:0.16em;flex-shrink:0}
+select#toss-sel{background:var(--s3);border:1px solid var(--b2);color:var(--t1);font-family:var(--mono);font-size:9px;padding:6px 10px;cursor:pointer;border-radius:3px;transition:border-color 0.2s;letter-spacing:0.04em;outline:none;flex:1}
+select#toss-sel:hover{border-color:var(--b3)}
+select#toss-sel:focus{border-color:var(--gold)}
+.toss-hint{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.06em;white-space:nowrap}
+
+/* PRED CARDS */
+.pred-main{padding:20px;border-bottom:1px solid var(--b)}
+.pred-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.pred-card{background:var(--s2);border:1px solid var(--b);padding:18px;position:relative;overflow:hidden;border-radius:3px;transition:border-color 0.3s}
+.pred-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.rr-card::before{background:linear-gradient(90deg,var(--rr),transparent)}
+.rcb-card::before{background:linear-gradient(90deg,var(--rcb),transparent)}
+.pc-lbl{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.14em;margin-bottom:6px}
+.pc-pct{font-family:var(--head);font-size:52px;font-weight:900;letter-spacing:2px;line-height:1}
+.pc-pct.r{color:var(--rr2)}.pc-pct.b{color:var(--rcb2)}
+.pc-sub{font-family:var(--mono);font-size:7px;color:var(--t3);margin-top:8px;line-height:2;letter-spacing:0.03em}
+
+/* INJECTABLES / BREAKDOWN STRIP */
+.inj-strip{background:var(--s2);border:1px solid var(--b);border-radius:3px;margin-bottom:14px;overflow:hidden}
+.inj-title{font-family:var(--mono);font-size:7px;font-weight:700;letter-spacing:0.2em;color:var(--gold2);padding:8px 14px;border-bottom:1px solid var(--b);background:var(--s3)}
+.inj-item{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;border-bottom:1px solid var(--b);gap:10px}
+.inj-item:last-child{border-bottom:none}
+.inj-name{font-family:var(--mono);font-size:8px;color:var(--t2);flex:1;line-height:1.6}
+.inj-delta{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.06em;white-space:nowrap}
+.pos{color:var(--ok)}.neg{color:var(--err)}.neu{color:var(--t3)}
+
+/* FACTORS MINI */
+.factors-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm-card{background:var(--s3);border:1px solid var(--b);padding:10px 12px;border-radius:3px}
+.fm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.fm-name{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.1em}
+.fm-bar{height:4px;background:var(--s4);border-radius:2px;overflow:hidden;display:flex;margin-bottom:4px}
+.fm-r{background:var(--rr);height:100%}.fm-b{background:var(--rcb2);height:100%}
+.fm-vals{display:flex;justify-content:space-between;font-family:var(--mono);font-size:7px;color:var(--t3)}
+
+/* MODEL NOTE */
+.model-note{background:var(--s3);border:1px solid var(--b);border-radius:3px;padding:12px 14px}
+.mn-row{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--b);align-items:flex-start}
+.mn-row:last-child{border-bottom:none}
+.mn-key{font-family:var(--mono);font-size:7px;font-weight:700;color:var(--gold2);letter-spacing:0.12em;white-space:nowrap;min-width:90px;padding-top:1px;flex-shrink:0}
+.mn-val{font-family:var(--mono);font-size:8px;color:var(--t2);line-height:1.8}
+
+/* PERF PANEL */
+.perf-panel{padding:16px 20px;border-bottom:1px solid var(--b)}
+.gauge-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.gauge{background:var(--s2);border:1px solid var(--b);padding:14px;border-radius:3px}
+.g-lbl{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.12em;margin-bottom:6px}
+.g-val{font-family:var(--head);font-size:32px;font-weight:900;letter-spacing:1px;line-height:1}
+.g-sub{font-family:var(--mono);font-size:7px;color:var(--t3);margin-top:4px;line-height:1.8}
+.g-bar{height:3px;background:var(--s4);border-radius:2px;overflow:hidden;margin-top:8px}
+.g-fill{height:100%;border-radius:2px;transition:width 1s ease}
+.fi-title{font-family:var(--mono);font-size:7px;font-weight:700;color:var(--gold2);letter-spacing:0.2em;margin-bottom:8px}
+.fi-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.fi-n{font-family:var(--mono);font-size:8px;color:var(--t2);width:130px;flex-shrink:0}
+.fi-b{flex:1;height:4px;background:var(--s4);border-radius:2px;overflow:hidden}
+.fi-f{height:100%;background:linear-gradient(90deg,var(--gold),var(--warn));border-radius:2px}
+.fi-v{font-family:var(--mono);font-size:7px;color:var(--t3);width:36px;text-align:right}
+
+/* ══ COUNTERFACTUAL ══ */
+.cf-hero{padding:20px;border-bottom:1px solid var(--b2);background:linear-gradient(135deg,rgba(212,168,67,0.06) 0%,transparent 100%)}
+.cf-hero-title{font-family:var(--head);font-size:28px;font-weight:900;letter-spacing:3px;color:var(--gold2);margin-bottom:6px}
+.cf-hero-sub{font-family:var(--mono);font-size:8px;color:var(--t2);line-height:2;letter-spacing:0.03em}
+.cf-scenarios{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--b2)}
+.cf-sc{padding:20px;border-right:1px solid var(--b2)}
+.cf-sc:last-child{border-right:none}
+.cf-sc-label{font-family:var(--mono);font-size:7px;font-weight:700;letter-spacing:0.2em;margin-bottom:10px;padding:3px 8px;border-radius:2px;display:inline-block}
+.cf-sc-label.a{background:rgba(46,204,113,0.12);color:var(--ok);border:1px solid rgba(46,204,113,0.3)}
+.cf-sc-label.b{background:rgba(231,76,60,0.12);color:var(--err);border:1px solid rgba(231,76,60,0.25)}
+.cf-sc-pct{font-family:var(--head);font-size:48px;font-weight:900;letter-spacing:2px;line-height:1}
+.cf-sc-pct.a{color:var(--ok)}.cf-sc-pct.b{color:var(--rcb2)}
+.cf-sc-desc{font-family:var(--mono);font-size:7px;color:var(--t3);margin-top:8px;line-height:2}
+.cf-delta-band{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--s2);border-bottom:1px solid var(--b2)}
+.cf-delta-num{font-family:var(--head);font-size:48px;font-weight:900;letter-spacing:2px;color:var(--warn)}
+.cf-delta-copy{font-family:var(--mono);font-size:8px;color:var(--t2);line-height:2;max-width:340px}
+.cf-breakdown{padding:0;border-bottom:1px solid var(--b2)}
+
+/* ══ SCORE TAB ══ */
+.score-split{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--b2)}
+.score-half{padding:20px;border-right:1px solid var(--b)}
+.score-half:last-child{border-right:none}
+.sh-team{font-family:var(--mono);font-size:7px;font-weight:700;letter-spacing:0.2em;margin-bottom:10px;padding:3px 8px;border-radius:2px;display:inline-block}
+.sh-team.rr{background:var(--rrm);color:var(--rr2);border:1px solid rgba(59,130,246,0.3)}
+.sh-team.rcb{background:var(--rcbm);color:var(--rcb2);border:1px solid rgba(232,52,26,0.3)}
+.sh-range{font-family:var(--head);font-size:36px;font-weight:900;letter-spacing:2px;color:var(--t1);line-height:1}
+.sh-central{font-family:var(--head);font-size:18px;font-weight:700;color:var(--t2);margin-top:4px;letter-spacing:1px}
+.sh-note{font-family:var(--mono);font-size:7px;color:var(--t3);margin-top:10px;line-height:2;letter-spacing:0.02em}
+.margin-row{display:flex;gap:0;border-bottom:1px solid var(--b)}
+.margin-row:last-child{border-bottom:none}
+.mr-half{padding:14px 20px;flex:1;border-right:1px solid var(--b)}
+.mr-half:last-child{border-right:none}
+.mr-lbl{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.1em;margin-bottom:4px}
+.mr-val{font-family:var(--head);font-size:20px;font-weight:800;letter-spacing:1px}
+.mr-val.rr{color:var(--rr2)}.mr-val.rcb{color:var(--rcb2)}
+.mr-note{font-family:var(--mono);font-size:7px;color:var(--t3);margin-top:3px}
+.dew-card{padding:16px 20px;border-bottom:1px solid var(--b2);background:linear-gradient(90deg,rgba(243,156,18,0.06),transparent)}
+.dew-title{font-family:var(--mono);font-size:7px;font-weight:700;color:var(--warn);letter-spacing:0.2em;margin-bottom:8px}
+.dew-txt{font-family:var(--mono);font-size:8px;color:var(--t2);line-height:2;letter-spacing:0.02em}
+
+/* ══ H2H ══ */
+.h2h-band{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid var(--b2)}
+.h2h-stat{padding:14px 16px;border-right:1px solid var(--b);text-align:center}
+.h2h-stat:last-child{border-right:none}
+.h2h-num{font-family:var(--head);font-size:36px;font-weight:900;letter-spacing:1px;line-height:1}
+.h2h-lbl{font-family:var(--mono);font-size:7px;color:var(--t3);margin-top:4px;letter-spacing:0.08em;text-transform:uppercase;line-height:1.7}
+.sc-block{padding:16px 20px;border-bottom:1px solid var(--b2)}
+.sc-title{font-family:var(--mono);font-size:7px;font-weight:700;letter-spacing:0.2em;color:var(--gold2);margin-bottom:12px}
+.sc-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--b)}
+.sc-row:last-child{border-bottom:none}
+.sc-lbl{font-family:var(--mono);font-size:8px;color:var(--t3)}
+.sc-val{font-family:var(--head);font-size:14px;font-weight:700;letter-spacing:0.5px;color:var(--t1)}
+.sc-bar{height:4px;background:var(--s3);overflow:hidden;border-radius:2px;margin:4px 20px}
+.sc-bar-r{height:100%;background:linear-gradient(90deg,var(--rcb),var(--rcb2));border-radius:2px}
+.matchup-row{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;border-bottom:1px solid var(--b)}
+.mu-l{font-family:var(--mono);font-size:8px;color:var(--t2);flex:1}
+.mu-r{font-family:var(--mono);font-size:8px;color:var(--t2);text-align:right;flex:1}
+.mu-mid{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:1px;color:var(--gold);text-align:center;min-width:30px}
+
+/* ══ SQUADS ══ */
+.sq-split{display:grid;grid-template-columns:1fr 1fr}
+.sqh-half{border-right:1px solid var(--b)}.sqh-half:last-child{border-right:none}
+.sq-scroll{max-height:500px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--b2) transparent}
+.sqhd{padding:10px 16px;border-bottom:1px solid var(--b2);display:flex;align-items:center;gap:8px}
+.rr-sq .sqhd{background:linear-gradient(90deg,rgba(59,130,246,0.1),transparent)}
+.rcb-sq .sqhd{background:linear-gradient(90deg,rgba(232,52,26,0.1),transparent)}
+.sqhc{font-family:var(--head);font-size:20px;font-weight:800;letter-spacing:2px}
+.rr-sq .sqhc{color:var(--rr2)}.rcb-sq .sqhc{color:var(--rcb2)}
+.sqhl{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase}
+.sq-sec{padding:5px 16px;border-bottom:1px solid var(--b);font-family:var(--mono);font-size:6px;color:var(--gold);letter-spacing:0.25em;text-transform:uppercase;background:var(--s2)}
+.pr{display:grid;grid-template-columns:26px 1fr auto 30px 40px;align-items:center;gap:6px;padding:7px 16px;border-bottom:1px solid var(--b);transition:background 0.15s;position:relative}
+.pr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;opacity:0;transition:opacity 0.15s}
+.rr-sq .pr::before{background:var(--rr)}.rcb-sq .pr::before{background:var(--rcb)}
+.pr:hover{background:var(--s2)}.pr:hover::before{opacity:1}
+.pi{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;font-weight:700;flex-shrink:0}
+.rr-sq .pi{background:rgba(59,130,246,0.15);color:var(--rr2);border:1px solid rgba(59,130,246,0.25)}
+.rcb-sq .pi{background:var(--rcbm);color:var(--rcb2);border:1px solid rgba(232,52,26,0.2)}
+.pi.absent{background:rgba(100,100,100,0.1);color:var(--t3);border:1px solid var(--b)}
+.pinfo{flex:1;min-width:0}
+.pn{font-family:var(--head);font-size:14px;font-weight:700;letter-spacing:0.5px;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.02em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spark{display:flex;align-items:flex-end;gap:2px;height:14px}
+.spb{width:4px;background:rgba(255,220,150,0.2);border-radius:1px}
+.psc{font-family:var(--mono);font-size:10px;font-weight:700;text-align:right}
+.rr-sq .psc{color:var(--rr2)}.rcb-sq .psc{color:var(--rcb2)}
+.psc.absent{color:var(--t3)}
+.ptg{font-family:var(--mono);font-size:6px;padding:2px 5px;border-radius:2px;white-space:nowrap}
+.tg-fire{background:rgba(255,100,0,0.15);color:#FF8C00;border:1px solid rgba(255,100,0,0.25)}
+.tg-hot{background:rgba(46,204,113,0.1);color:var(--ok);border:1px solid rgba(46,204,113,0.2)}
+.tg-ok{background:var(--s3);color:var(--t3);border:1px solid var(--b)}
+.tg-cold{background:rgba(100,100,200,0.1);color:#8080CC;border:1px solid rgba(100,100,200,0.2)}
+.tg-out{background:rgba(231,76,60,0.12);color:var(--err);border:1px solid rgba(231,76,60,0.25)}
+
+/* ══ WAR ROOM ══ */
+.wr-hero{padding:28px 24px 22px;border-bottom:1px solid var(--b2);background:linear-gradient(180deg,rgba(212,168,67,0.06) 0%,transparent 100%);text-align:center;position:relative;overflow:hidden}
+.wr-hero::before{content:'WAR ROOM';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--head);font-size:110px;font-weight:900;letter-spacing:8px;
+  color:rgba(212,168,67,0.03);pointer-events:none;white-space:nowrap;
+  animation:watermarkFloat 8s ease-in-out infinite alternate}
+@keyframes watermarkFloat{from{transform:translate(-50%,-50%) rotate(-1deg)}to{transform:translate(-50%,-50%) rotate(1deg)}}
+.wr-title{font-family:var(--head);font-size:36px;font-weight:900;letter-spacing:4px;color:var(--gold2);position:relative}
+.wr-sub{font-family:var(--mono);font-size:8px;color:var(--t2);letter-spacing:0.16em;margin-top:4px;position:relative}
+.wr-board{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--b2)}
+.wr-side{padding:20px 24px;text-align:center;border-right:1px solid var(--b2);position:relative;overflow:hidden}
+.wr-side:last-child{border-right:none}
+.wr-side.amit-side::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(243,156,18,0.06) 0%,transparent 60%);pointer-events:none}
+.wr-side.claude-side::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(46,204,113,0.06) 0%,transparent 60%);pointer-events:none}
+.wr-name{font-family:var(--mono);font-size:8px;color:var(--t2);letter-spacing:0.13em;margin-bottom:8px}
+.wr-score{font-family:var(--head);font-size:64px;font-weight:900;line-height:1;letter-spacing:2px}
+.wr-score.tied{color:var(--gold2)}.wr-score.lead{color:var(--ok)}.wr-score.trail{color:var(--err)}
+.wr-lbl{font-family:var(--mono);font-size:7px;color:var(--t2);letter-spacing:0.09em;margin-top:4px}
+.wr-guide{display:flex;align-items:flex-start;gap:10px;padding:10px 20px;border-bottom:1px solid var(--b2);background:var(--s2)}
+.wr-guide-icon{font-size:14px;color:var(--gold2);flex-shrink:0;margin-top:1px}
+.wr-guide-txt{font-family:var(--mono);font-size:8px;color:var(--t1);line-height:1.8;letter-spacing:0.03em}
+.wr-guide-txt strong{color:var(--gold2)}
+.mc{border-bottom:1px solid var(--b2);position:relative;overflow:hidden}
+.mc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.mc-done::before{background:linear-gradient(180deg,var(--ok),rgba(46,204,113,0.3))}
+.mc-current::before{background:linear-gradient(180deg,var(--gold),var(--rcb));animation:currentPulse 2s ease-in-out infinite}
+.mc-upcoming::before{background:var(--b2)}
+@keyframes currentPulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.mc-header{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 24px;flex-wrap:wrap}
+.mc-done .mc-header{background:linear-gradient(90deg,rgba(46,204,113,0.04),transparent 60%)}
+.mc-current .mc-header{background:linear-gradient(90deg,rgba(212,168,67,0.06),transparent 60%)}
+.mc-upcoming .mc-header{opacity:0.55}
+.mc-num{font-family:var(--mono);font-size:9px;font-weight:700;color:var(--t2);letter-spacing:0.15em;flex-shrink:0;min-width:20px}
+.mc-teams{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.mc-team-r{font-family:var(--head);font-size:18px;font-weight:800;color:var(--rcb2);letter-spacing:1px}
+.mc-team-o{font-family:var(--head);font-size:18px;font-weight:800;letter-spacing:1px}
+.mc-team-rr{color:var(--rr2)}
+.mc-vs{font-family:var(--mono);font-size:8px;color:var(--t2);letter-spacing:0.1em}
+.mc-meta{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.mc-date{font-family:var(--mono);font-size:7px;color:var(--t2);letter-spacing:0.08em}
+.mc-result{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:0.08em}
+.mc-result.win{color:var(--ok)}.mc-result.pending{color:var(--warn)}
+.mc-btn{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:0.12em;padding:7px 14px;border-radius:3px;white-space:nowrap;flex-shrink:0;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;transition:all 0.2s;border:1px solid}
+.mc-btn-done{color:var(--ok);border-color:rgba(46,204,113,0.4);background:rgba(46,204,113,0.08)}
+.mc-btn-done:hover{background:rgba(46,204,113,0.18);transform:translateY(-1px)}
+.mc-btn-current{color:var(--gold2);border-color:rgba(212,168,67,0.4);background:rgba(212,168,67,0.06)}
+.mc-body{border-top:1px solid var(--b)}
+.mc-pred-row{display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;padding:10px 20px;gap:0;align-items:center}
+.mc-pred-block{padding:0 14px;text-align:center}
+.mc-pred-lbl{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.1em;margin-bottom:4px}
+.mc-pred-val{font-family:var(--head);font-size:20px;font-weight:800;letter-spacing:1px;margin-bottom:4px}
+.mc-pred-note{font-family:var(--mono);font-size:7px;color:var(--t3)}
+.mc-divider{width:1px;height:40px;background:var(--b2)}
+.badge{font-family:var(--mono);font-size:7px;padding:3px 10px;border:1px solid;border-radius:12px;letter-spacing:0.08em;display:inline-block}
+.badge-ok{color:var(--ok);border-color:rgba(46,204,113,0.4);background:rgba(46,204,113,0.08)}
+.badge-fail{color:var(--err);border-color:rgba(231,76,60,0.4);background:rgba(231,76,60,0.08)}
+.badge-pend{color:var(--t2);border-color:var(--b3);background:var(--s3)}
+.mc-pm{padding:8px 20px 10px;display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--b)}
+.mc-pm-key{font-family:var(--mono);font-size:7px;font-weight:700;color:var(--gold2);letter-spacing:0.12em;white-space:nowrap;flex-shrink:0;padding-top:1px}
+.mc-pm-val{font-family:var(--mono);font-size:8px;color:var(--t2);line-height:1.8}
+.wr-pm{border-bottom:1px solid var(--b2)}
+.pm-title{font-family:var(--mono);font-size:7px;font-weight:600;color:var(--gold2);letter-spacing:0.18em;padding:8px 20px;border-bottom:1px solid var(--b);background:var(--s1)}
+.pm-row{display:flex;gap:12px;padding:9px 20px;border-bottom:1px solid var(--b);align-items:flex-start}
+.pm-row:last-child{border-bottom:none}
+.pm-key{font-family:var(--mono);font-size:7px;font-weight:600;color:var(--gold2);letter-spacing:0.1em;white-space:nowrap;min-width:100px;padding-top:2px;flex-shrink:0}
+.pm-val{font-family:var(--mono);font-size:8px;color:var(--t1);line-height:1.8}
+.wr-narrative{padding:16px 20px;background:var(--s2);border-bottom:1px solid var(--b2)}
+.wr-narrative-lbl{font-family:var(--mono);font-size:7px;font-weight:600;color:var(--gold2);letter-spacing:0.18em;margin-bottom:6px}
+.wr-narrative-txt{font-family:var(--head);font-size:15px;font-weight:700;line-height:1.5;color:var(--t1);letter-spacing:0.5px}
+
+/* ══ ABOUT ══ */
+.about-hero{padding:40px 24px 32px;text-align:center;background:linear-gradient(180deg,rgba(212,168,67,0.06) 0%,transparent 100%);border-bottom:1px solid var(--b2);position:relative;overflow:hidden}
+.about-hero::before{content:'WAR ROOM';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--head);font-size:140px;letter-spacing:8px;color:rgba(212,168,67,0.035);pointer-events:none;white-space:nowrap;animation:watermarkFloat 8s ease-in-out infinite alternate}
+.about-title{font-family:var(--head);font-size:46px;font-weight:900;letter-spacing:3px;color:var(--gold2);line-height:1;position:relative}
+.about-sub{font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.2em;margin-top:8px;position:relative}
+.about-badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 14px;border:1px solid rgba(212,168,67,0.3);border-radius:20px;font-family:var(--mono);font-size:8px;color:var(--gold);letter-spacing:0.1em;background:rgba(212,168,67,0.06);position:relative}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--b2)}
+.about-stat{padding:20px 16px;text-align:center;border-right:1px solid var(--b)}
+.about-stat:last-child{border-right:none}
+.about-stat-num{font-family:var(--head);font-size:32px;letter-spacing:2px;color:var(--gold2);line-height:1}
+.about-stat-lbl{font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.12em;margin-top:4px;text-transform:uppercase}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--b2)}
+.about-card{padding:24px;border-right:1px solid var(--b);border-bottom:1px solid var(--b)}
+.about-card:nth-child(even){border-right:none}
+.about-card:nth-last-child(-n+2){border-bottom:none}
+.about-card-icon{font-size:22px;margin-bottom:10px}
+.about-card-title{font-family:var(--head);font-size:16px;letter-spacing:2px;color:var(--gold2);margin-bottom:8px}
+.about-card-body{font-family:var(--mono);font-size:8px;color:var(--t2);line-height:2;letter-spacing:0.02em}
+.about-card-body strong{color:var(--gold);font-weight:600}
+.about-models{padding:24px;border-bottom:1px solid var(--b2)}
+.about-model-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.about-model-card{padding:18px;border:1px solid var(--b);border-radius:3px}
+.about-model-card.amit{background:linear-gradient(135deg,rgba(243,156,18,0.06),transparent);border-color:rgba(243,156,18,0.2)}
+.about-model-card.claude{background:linear-gradient(135deg,rgba(46,204,113,0.06),transparent);border-color:rgba(46,204,113,0.2)}
+.about-model-name{font-family:var(--head);font-size:16px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
+.amit .about-model-name{color:var(--warn)}.claude .about-model-name{color:var(--ok)}
+.about-model-spec{font-family:var(--mono);font-size:8px;color:var(--t2);line-height:2}
+.about-model-spec strong{color:var(--gold)}
+.about-footer{padding:24px;background:var(--s2)}
+.about-footer-txt{font-family:var(--mono);font-size:8px;color:var(--t3);line-height:2.2;letter-spacing:0.03em}
+.about-footer-txt strong{color:var(--gold)}
+
+/* ══ MOBILE ══ */
+@media(max-width:600px){
+  .hdr{grid-template-columns:1fr 1fr}
+  .th.rr{border-right:1px solid var(--b);padding:14px 12px 12px}
+  .th.rcb{border-left:none;padding:14px 12px 12px;text-align:right}
+  .ctr{display:none}
+  .tc{font-size:48px}
+  .pbr{grid-template-columns:auto 1fr auto;gap:8px;padding:10px 14px 8px}
+  .pp{font-size:28px}
+  .pred-split,.factors-mini{grid-template-columns:1fr}
+  .pc-pct{font-size:40px}
+  .sq-split{grid-template-columns:1fr}
+  .sqh-half{border-right:none;border-bottom:1px solid var(--b)}
+  .h2h-band{grid-template-columns:1fr 1fr}
+  .wr-board{grid-template-columns:1fr 1fr}
+  .cf-scenarios{grid-template-columns:1fr}
+  .cf-sc{border-right:none;border-bottom:1px solid var(--b2)}
+  .score-split{grid-template-columns:1fr}
+  .score-half{border-right:none;border-bottom:1px solid var(--b2)}
+  .about-stats{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .about-model-row{grid-template-columns:1fr}
+  .tab{padding:12px 13px;font-size:9px}
+  .mc-pred-row{grid-template-columns:1fr;gap:8px;padding:10px 14px}
+  .mc-divider{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ══ HEADER ══ -->
+<div class="hdr">
+  <div class="th rr">
+    <div class="sysid">SYS·003 // RR // IPL 2026 · MATCH 16</div>
+    <div class="tc">RR</div>
+    <div class="tn">Rajasthan Royals</div>
+    <div class="tst">
+      <div class="tsb"><div class="tsl">2026</div><div class="tsv a">3/3</div></div>
+      <div class="tsb"><div class="tsl">Points</div><div class="tsv rr">6</div></div>
+      <div class="tsb"><div class="tsl">NRR</div><div class="tsv a">+2.40</div></div>
+      <div class="tsb"><div class="tsl">Table</div><div class="tsv">1st</div></div>
+    </div>
+    <div class="form-row">
+      <div class="fw w">W</div><div class="fw w">W</div><div class="fw w">W</div>
+    </div>
+    <div class="inj-row">
+      <span class="inj i-ok">JAISWAL 170 RUNS</span>
+      <span class="inj i-ok">BISHNOI 7 WKTS</span>
+      <span class="inj i-ok">ARCHER FIT</span>
+    </div>
+  </div>
+
+  <div class="ctr">
+    <div class="vs">VS</div>
+    <div class="vbo">
+      <div class="vbr" id="vbr" style="height:55.8%"></div>
+      <div class="vbs" id="vbs" style="height:44.2%"></div>
+    </div>
+    <div id="ctr-pct" class="cpct">55.8%</div>
+    <div class="mdt">10 APR 2026<br>BARSAPARA · GUWAHATI<br>19:30 IST</div>
+    <div class="cconf cmod">MODERATE CONFIDENCE</div>
+  </div>
+
+  <div class="th rcb">
+    <div class="sysid">SYS·004 // RCB // DEFENDING CHAMPIONS</div>
+    <div class="tc">RCB</div>
+    <div class="tn">Royal Challengers Bengaluru</div>
+    <div class="tst">
+      <div class="tsb" style="align-items:flex-end"><div class="tsl">2026</div><div class="tsv a">2/2</div></div>
+      <div class="tsb" style="align-items:flex-end"><div class="tsl">Points</div><div class="tsv rb">4</div></div>
+      <div class="tsb" style="align-items:flex-end"><div class="tsl">NRR</div><div class="tsv a">+2.50</div></div>
+      <div class="tsb" style="align-items:flex-end"><div class="tsl">Table</div><div class="tsv">3rd</div></div>
+    </div>
+    <div class="form-row" style="justify-content:flex-end">
+      <div class="fw w">W</div><div class="fw w">W</div>
+    </div>
+    <div class="inj-row" style="justify-content:flex-end">
+      <span class="inj i-out">HAZLEWOOD OUT</span>
+      <span class="inj i-out">THUSHARA SEASON</span>
+      <span class="inj i-ok">KOHLI FIT · 9.7</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EXPLAINER ══ -->
+<div class="explainer">
+  <div class="exp-dot"></div>
+  <div class="exp-txt"><strong>TWO MODELS. ONE MATCH.</strong> XGBoost (Amit) vs Gradient Boost (Claude) · New M3: Counterfactual engine + score prediction</div>
+  <div class="exp-sep"></div>
+  <div class="exp-sub">Updated after every match · Season-long tracker</div>
+</div>
+
+<!-- ══ PROB BAR ══ -->
+<div class="pbr">
+  <div id="bar-rr-pct" class="pp r">55.8%</div>
+  <div class="pbr-mid">
+    <div class="pbar">
+      <div id="bar-rr" class="pb-rr" style="width:55.8%"></div>
+      <div id="bar-rcb" class="pb-rcb" style="width:44.2%"></div>
+    </div>
+    <div class="pbr-toggle">
+      <span id="lbl-l" class="ptog-opt active-l">◈ AMIT</span>
+      <div id="tog" class="ptog-track" onclick="toggleMode()"><div class="ptog-thumb"></div></div>
+      <span id="lbl-r" class="ptog-opt">◎ CLAUDE</span>
+    </div>
+  </div>
+  <div id="bar-rcb-pct" class="pp b">44.2%</div>
+</div>
+
+<!-- ══ VERDICT ══ -->
+<div class="vr">
+  <div id="vt" class="vt">RR FAVOURITES — HOME · FORM · DEW</div>
+  <div class="cf cm">MODERATE CONFIDENCE</div>
+</div>
+
+<!-- ══ TABS ══ -->
+<div class="tabs">
+  <button class="tab active" onclick="sw('predict',this)">PREDICTION</button>
+  <button class="tab" onclick="sw('counter',this)">COUNTERFACTUAL</button>
+  <button class="tab" onclick="sw('score',this)">SCORE + MARGIN</button>
+  <button class="tab" onclick="sw('h2h',this)">H2H + HISTORY</button>
+  <button class="tab" onclick="sw('squads',this)">SQUADS</button>
+  <button class="tab" onclick="sw('warroom',this)">SEASON TRACKER</button>
+  <button class="tab" onclick="sw('about',this)">ABOUT</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: PREDICTION
+═══════════════════════════════════════════ -->
+<div class="panel active" id="tab-predict">
+
+  <div class="toss-row">
+    <span class="toss-lbl">SET TOSS</span>
+    <select id="toss-sel" onchange="compute()">
+      <option value="none">Toss not yet decided</option>
+      <option value="rr_field">RR win toss → Field first</option>
+      <option value="rr_bat">RR win toss → Bat first</option>
+      <option value="rcb_field">RCB win toss → Field first</option>
+      <option value="rcb_bat">RCB win toss → Bat first</option>
+    </select>
+    <span class="toss-hint">Updates both models live</span>
+  </div>
+
+  <!-- AMIT MODEL -->
+  <div id="ml-mode">
+    <div class="sec"><span class="stx">AMIT'S MODEL // XGBOOST + RF · ELO V3 (DUAL-K 2026)</span><div class="sl"></div></div>
+    <div class="pred-main">
+      <div class="pred-split">
+        <div class="pred-card rr-card">
+          <div class="pc-lbl">RR WIN PROBABILITY</div>
+          <div id="amit-rr" class="pc-pct r">55.8%</div>
+          <div id="amit-rr-sub" class="pc-sub">Elo 1568 · Home ground · 3W streak<br>Toss pending</div>
+        </div>
+        <div class="pred-card rcb-card">
+          <div class="pc-lbl">RCB WIN PROBABILITY</div>
+          <div id="amit-rcb" class="pc-pct b">44.2%</div>
+          <div id="amit-rcb-sub" class="pc-sub">Elo 1548 · First away game · No Hazlewood<br>Toss pending</div>
+        </div>
+      </div>
+
+      <div class="inj-strip">
+        <div class="inj-title">HOW AMIT'S MODEL ARRIVES AT 55.8%</div>
+        <div class="inj-item"><span class="inj-name">BASE ENSEMBLE — ELO + VENUE + H2H (no form, no injuries)</span><span class="inj-delta neu">RR 50.2%</span></div>
+        <div class="inj-item"><span class="inj-name">↑ RR HOME ADVANTAGE — Guwahati 2W/2 this season · home form splits</span><span class="inj-delta pos">+2.8%</span></div>
+        <div class="inj-item"><span class="inj-name">↑ RR MOMENTUM — 3W/3 · NRR +2.40 · Dual-K Elo upgrade +20pts</span><span class="inj-delta pos">+2.1%</span></div>
+        <div class="inj-item"><span class="inj-name">↑ BISHNOI FORM — 7 wkts / 3 matches · 9.2 form score on spin-assist pitch</span><span class="inj-delta pos">+1.6%</span></div>
+        <div class="inj-item"><span class="inj-name">↓ RCB BATTING DEPTH — Kohli 9.7 · Padikkal 9.4 · Tim David 9.2</span><span class="inj-delta neg">−2.4%</span></div>
+        <div class="inj-item"><span class="inj-name">↑ HAZLEWOOD ABSENT — Duffy leads RCB pace · qualitative gap</span><span class="inj-delta pos">+1.5%</span></div>
+        <div class="inj-item" id="amit-toss-row"><span class="inj-name">TOSS IMPACT — Guwahati dew factor (chasing wins 4 of last 5)</span><span class="inj-delta neu" id="amit-toss-val">AWAITING TOSS</span></div>
+        <div class="inj-item" style="border-top:1px solid var(--b2)"><span class="inj-name" style="color:var(--t1);font-weight:700">AMIT'S V3 FINAL</span><span id="amit-final-val" class="inj-delta" style="color:var(--rr2);font-size:12px">RR 55.8%</span></div>
+      </div>
+
+      <div class="factors-mini">
+        <div class="fm-card">
+          <div class="fm-top"><span class="fm-name">ELO RATING</span></div>
+          <div class="fm-bar"><div class="fm-r" style="width:52%"></div><div class="fm-b" style="width:48%"></div></div>
+          <div class="fm-vals"><span style="color:var(--rr2)">RR 1568</span><span style="color:var(--rcb2)">RCB 1548</span></div>
+        </div>
+        <div class="fm-card">
+          <div class="fm-top"><span class="fm-name">2026 FORM</span></div>
+          <div class="fm-bar"><div class="fm-r" style="width:57%"></div><div class="fm-b" style="width:43%"></div></div>
+          <div class="fm-vals"><span style="color:var(--rr2)">3W/3 · NRR +2.40</span><span style="color:var(--rcb2)">2W/2 · NRR +2.50</span></div>
+        </div>
+        <div class="fm-card">
+          <div class="fm-top"><span class="fm-name">VENUE (HOME/AWAY)</span></div>
+          <div class="fm-bar"><div class="fm-r" style="width:62%"></div><div class="fm-b" style="width:38%"></div></div>
+          <div class="fm-vals"><span style="color:var(--rr2)">Home · 2W Guwahati</span><span style="color:var(--rcb2)">First away game</span></div>
+        </div>
+        <div class="fm-card">
+          <div class="fm-top"><span class="fm-name">BOWLING STRENGTH</span></div>
+          <div class="fm-bar"><div class="fm-r" style="width:56%"></div><div class="fm-b" style="width:44%"></div></div>
+          <div class="fm-vals"><span style="color:var(--rr2)">Bishnoi 9.2 · Archer 8.5</span><span style="color:var(--rcb2)">No Hazlewood</span></div>
+        </div>
+        <div class="fm-card">
+          <div class="fm-top"><span class="fm-name">TOP-ORDER BATTING</span></div>
+          <div class="fm-bar"><div class="fm-r" style="width:48%"></div><div class="fm-b" style="width:52%"></div></div>
+          <div class="fm-vals"><span style="color:var(--rr2)">Jaiswal 9.6 · Soorya 9.0</span><span style="color:var(--rcb2)">Kohli 9.7 · Pad 9.4</span></div>
+        </div>
+        <div class="fm-card">
+          <div class="fm-top"><span class="fm-name">H2H LAST 10</span></div>
+          <div class="fm-bar"><div class="fm-r" style="width:42%"></div><div class="fm-b" style="width:58%"></div></div>
+          <div class="fm-vals"><span style="color:var(--rr2)">Overall 14–17</span><span style="color:var(--rcb2)">RCB lead H2H</span></div>
+        </div>
+      </div>
+
+      <div class="model-note" style="margin-top:12px">
+        <div class="mn-row"><span class="mn-key">MODEL GAP</span><span class="mn-val">3.5% — tightest gap all season. M1 was 16.6%, M2 was 7.9%. Models are converging.</span></div>
+        <div class="mn-row"><span class="mn-key">GAP DRIVER</span><span class="mn-val">Amit weights home advantage + dual-K Elo momentum more. Claude weights H2H historical record more.</span></div>
+        <div class="mn-row"><span class="mn-key">HONEST TAKE</span><span class="mn-val">True probability likely 52–58% RR. This is genuinely close. Toss could flip it. Hazlewood being absent is the single biggest known variable.</span></div>
+      </div>
+    </div>
+
+    <div class="sec"><span class="stx">MODEL PERFORMANCE // AMIT'S V3</span><div class="sl"></div></div>
+    <div class="perf-panel">
+      <div class="gauge-row">
+        <div class="gauge">
+          <div class="g-lbl">XGBOOST (PRIMARY)</div>
+          <div class="g-val" style="color:var(--ok)">52.7%</div>
+          <div class="g-sub">5-FOLD CV ± 1.8%<br>1,090 MATCHES · 20 FEATURES</div>
+          <div class="g-bar"><div class="g-fill" style="width:52.7%;background:var(--ok)"></div></div>
+        </div>
+        <div class="gauge">
+          <div class="g-lbl">RANDOM FOREST</div>
+          <div class="g-val" style="color:var(--warn)">51.0%</div>
+          <div class="g-sub">5-FOLD CV ± 2.1%<br>ENSEMBLE WEIGHT: 40%</div>
+          <div class="g-bar"><div class="g-fill" style="width:51%;background:var(--warn)"></div></div>
+        </div>
+      </div>
+      <div class="fi-title">TOP FEATURES // AMIT'S XGBOOST V3</div>
+      <div class="fi-row"><div class="fi-n">Elo Diff (Dual-K)</div><div class="fi-b"><div class="fi-f" style="width:100%"></div></div><div class="fi-v">~15%</div></div>
+      <div class="fi-row"><div class="fi-n">Home/Away Form Split</div><div class="fi-b"><div class="fi-f" style="width:88%"></div></div><div class="fi-v">~13%</div></div>
+      <div class="fi-row"><div class="fi-n">Venue Win Rate</div><div class="fi-b"><div class="fi-f" style="width:75%"></div></div><div class="fi-v">~11%</div></div>
+      <div class="fi-row"><div class="fi-n">H2H Record</div><div class="fi-b"><div class="fi-f" style="width:60%"></div></div><div class="fi-v">~9%</div></div>
+      <div class="fi-row"><div class="fi-n">Player Form Score</div><div class="fi-b"><div class="fi-f" style="width:55%"></div></div><div class="fi-v">~8%</div></div>
+      <div class="fi-row"><div class="fi-n">Toss + Dew Factor</div><div class="fi-b"><div class="fi-f" style="width:35%"></div></div><div class="fi-v">~5%</div></div>
+    </div>
+  </div>
+
+  <!-- CLAUDE MODEL -->
+  <div id="wt-mode" style="display:none">
+    <div class="sec"><span class="stx">CLAUDE'S MODEL // GB + RF · H2H WEIGHTED · INJURY ADJUSTED</span><div class="sl"></div></div>
+    <div class="pred-main">
+      <div class="pred-split">
+        <div class="pred-card rr-card">
+          <div class="pc-lbl">RR WIN PROBABILITY</div>
+          <div id="cl-rr" class="pc-pct r">59.3%</div>
+          <div id="cl-rr-sub" class="pc-sub">Higher H2H correction · Home advantage<br>Toss pending</div>
+        </div>
+        <div class="pred-card rcb-card">
+          <div class="pc-lbl">RCB WIN PROBABILITY</div>
+          <div id="cl-rcb" class="pc-pct b">40.7%</div>
+          <div id="cl-rcb-sub" class="pc-sub">First away game · Bowling depth thin<br>Toss pending</div>
+        </div>
+      </div>
+      <div class="inj-strip">
+        <div class="inj-title">HOW CLAUDE'S MODEL ARRIVES AT 59.3%</div>
+        <div class="inj-item"><span class="inj-name">BASE ML — ELO + VENUE + H2H BLENDED</span><span class="inj-delta neu">RR 52.1%</span></div>
+        <div class="inj-item"><span class="inj-name">↑ HOME ADVANTAGE — Guwahati venue history (66% bat-first wins)</span><span class="inj-delta pos">+3.2%</span></div>
+        <div class="inj-item"><span class="inj-name">↑ RR FORM — 3W/3, Jaiswal orange cap leader, Bishnoi purple cap</span><span class="inj-delta pos">+2.8%</span></div>
+        <div class="inj-item"><span class="inj-name">↑ HAZLEWOOD ABSENT — Bowling strength delta applied via squad score</span><span class="inj-delta pos">+2.6%</span></div>
+        <div class="inj-item"><span class="inj-name">↓ H2H CORRECTION — RCB 17–14 all-time, RCB lead last 7 (5–2)</span><span class="inj-delta neg">−3.4%</span></div>
+        <div class="inj-item"><span class="inj-name">↓ RCB BATTING — Tim David + Patidar finishing combo is tournament-best</span><span class="inj-delta neg">−2.0%</span></div>
+        <div class="inj-item"><span class="inj-name">TOSS IMPACT</span><span class="inj-delta neu" id="cl-toss-val">AWAITING TOSS</span></div>
+        <div class="inj-item" style="border-top:1px solid var(--b2)"><span class="inj-name" style="color:var(--t1);font-weight:700">CLAUDE'S FINAL CALL</span><span class="inj-delta" style="color:var(--rr2);font-size:12px" id="cl-final-val">RR 59.3%</span></div>
+      </div>
+      <div class="model-note">
+        <div class="mn-row"><span class="mn-key">WHY WIDER</span><span class="mn-val">Claude's model applies heavier H2H correction but also stronger Hazlewood absence penalty — net effect is higher RR edge vs Amit's more conservative model.</span></div>
+        <div class="mn-row"><span class="mn-key">GAP VS AMIT</span><span class="mn-val">3.5% — both models now agree on direction (RR) and magnitude (moderate favourite). Season trend: 16.6% → 7.9% → 3.5%.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: COUNTERFACTUAL
+═══════════════════════════════════════════ -->
+<div class="panel" id="tab-counter">
+  <div class="cf-hero">
+    <div class="cf-hero-title">THE HAZLEWOOD QUESTION</div>
+    <div class="cf-hero-sub">Josh Hazlewood was specifically targeted for return in this match — Cricbuzz reported April 10 as his comeback target. He didn't make it. The model runs twice — with him in the XI, and with Duffy leading instead — and surfaces the exact probability delta and its component drivers. This is the counterfactual engine: quantifying what we're missing, not just reporting it.</div>
+  </div>
+
+  <div class="sec"><span class="stx">TWO SCENARIOS // SAME MATCH · DIFFERENT XI</span><div class="sl"></div></div>
+  <div class="cf-scenarios">
+    <div class="cf-sc">
+      <div class="cf-sc-label a">SCENARIO A · HAZLEWOOD PLAYS</div>
+      <div class="cf-sc-pct a">50.9%</div>
+      <div class="cf-sc-desc">RCB win probability with Hazlewood in playing XI<br>Match becomes a near coin flip<br>His 9.1 bowl strength + 8.8 form score activates<br>Death bowling at Guwahati changes completely</div>
+    </div>
+    <div class="cf-sc">
+      <div class="cf-sc-label b">SCENARIO B · DUFFY LEADS (ACTUAL)</div>
+      <div class="cf-sc-pct b">44.2%</div>
+      <div class="cf-sc-desc">RCB win probability tonight — reality<br>Duffy bowl strength 7.5 · form score 7.5<br>Leaked runs in M2 (hobbling reported)<br>Against Jaiswal + Sooryavanshi opening this matters</div>
+    </div>
+  </div>
+
+  <div class="cf-delta-band">
+    <div>
+      <div style="font-family:var(--mono);font-size:7px;color:var(--t3);letter-spacing:0.14em;margin-bottom:4px">TOTAL HAZLEWOOD IMPACT</div>
+      <div class="cf-delta-num">−6.7%</div>
+    </div>
+    <div class="cf-delta-copy">RCB lose 6.7 percentage points without Hazlewood tonight. The match would be a near coin flip — 50.9 vs 49.1 — if he played. He doesn't. That 6.7% is the single biggest known variable entering this match, larger than the toss impact and larger than the entire H2H correction.</div>
+  </div>
+
+  <div class="sec"><span class="stx">DELTA BREAKDOWN // WHERE THOSE 6.7% COME FROM</span><div class="sl"></div></div>
+  <div class="cf-breakdown">
+    <div class="inj-strip" style="border-radius:0;border-left:none;border-right:none;margin-bottom:0">
+      <div class="inj-item">
+        <span class="inj-name">Bowl strength drop: Hazlewood 9.1 → Duffy 7.5 (−1.6 points on 1–10 scale)</span>
+        <span class="inj-delta neg">−2.8%</span>
+      </div>
+      <div class="inj-item">
+        <span class="inj-name">Form score drop: 8.8 → 7.5 (Duffy hobbling in M2, smaller IPL sample)</span>
+        <span class="inj-delta neg">−1.9%</span>
+      </div>
+      <div class="inj-item">
+        <span class="inj-name">Opponent suppression loss: Jaiswal SR 200+ in powerplay — Hazlewood limits this</span>
+        <span class="inj-delta neg">−1.4%</span>
+      </div>
+      <div class="inj-item">
+        <span class="inj-name">Death bowling at Guwahati dew: ball gets slippery after over 12 — pace variation matters</span>
+        <span class="inj-delta neg">−0.6%</span>
+      </div>
+      <div class="inj-item" style="border-top:1px solid var(--b2)">
+        <span class="inj-name" style="color:var(--t1);font-weight:700">TOTAL HAZLEWOOD IMPACT</span>
+        <span class="inj-delta" style="color:var(--warn);font-size:13px;font-weight:700">−6.7%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="stx">COUNTERFACTUAL VERDICT</span><div class="sl"></div></div>
+  <div class="wr-pm">
+    <div class="pm-row"><span class="pm-key">THE MATH</span><span class="pm-val" style="color:var(--t1)">Hazlewood playing → RCB 50.9%, essentially a coin flip. Hazlewood absent → RCB 44.2%. One player. One injury. 6.7 percentage points.</span></div>
+    <div class="pm-row"><span class="pm-key">THE CONTEXT</span><span class="pm-val">Guwahati. Jaiswal averaging 56.6 this season at SR 181. Sooryavanshi at SR 200+. Against Duffy and Bhuvneshwar, RR's openers will target the powerplay hard. Hazlewood would have changed that calculation entirely.</span></div>
+    <div class="pm-row"><span class="pm-key">THE LESSON</span><span class="pm-val">This is what the counterfactual engine is for. Not "Hazlewood is important" — everyone knows that. But exactly how important, expressed in probability points, broken down by mechanism. That's the data scientist's job.</span></div>
+    <div class="pm-row"><span class="pm-key">NEXT MATCH</span><span class="pm-val">This engine reruns every match with whoever the uncertain player is. Different player, different delta, different breakdown. The format is permanent. The story changes.</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: SCORE + MARGIN
+═══════════════════════════════════════════ -->
+<div class="panel" id="tab-score">
+
+  <div class="sec"><span class="stx">PROJECTED FIRST INNINGS SCORES // BATTING FIRST</span><div class="sl"></div></div>
+  <div class="score-split">
+    <div class="score-half">
+      <div class="sh-team rr">IF RR BAT FIRST</div>
+      <div class="sh-range">178–198</div>
+      <div class="sh-central">Central estimate: 188</div>
+      <div class="sh-note">Jaiswal + Sooryavanshi opening is the most explosive in this IPL. Venue avg 175–180 but RR's top-4 form avg is 9.1 — well above the field. Jadeja at 8 adds lower-order acceleration. No fragility in this lineup. Ceiling is 210+ if powerplay fires.</div>
+    </div>
+    <div class="score-half">
+      <div class="sh-team rcb">IF RCB BAT FIRST</div>
+      <div class="sh-range">182–205</div>
+      <div class="sh-central">Central estimate: 192</div>
+      <div class="sh-note">RCB posted 250 last game but that was Chinnaswamy — flat, known pitch, home crowd. Guwahati harder: avg 175–180 first innings. Tim David + Patidar death overs can push any total past 200. Salt + Kohli + Padikkal give platform. Higher ceiling but also higher variance.</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="stx">MARGIN OF VICTORY BANDS // CONDITIONAL</span><div class="sl"></div></div>
+
+  <div style="border-bottom:1px solid var(--b2)">
+    <div class="inj-strip" style="border-radius:0;border:none;border-bottom:1px solid var(--b2);margin-bottom:0">
+      <div class="inj-title" style="color:var(--rr2)">IF RR WIN (55.8% scenario)</div>
+      <div class="inj-item"><span class="inj-name">Batting first win</span><span class="inj-delta" style="color:var(--rr2)">By 15–28 runs</span></div>
+      <div class="inj-item"><span class="inj-name">Chasing win (dew advantage)</span><span class="inj-delta" style="color:var(--rr2)">By 4–6 wickets</span></div>
+      <div class="inj-item"><span class="inj-name">Most likely scenario</span><span class="inj-delta" style="color:var(--rr2)">RR bat first → defend ~188</span></div>
+    </div>
+    <div class="inj-strip" style="border-radius:0;border:none;margin-bottom:0">
+      <div class="inj-title" style="color:var(--rcb2)">IF RCB WIN (44.2% scenario)</div>
+      <div class="inj-item"><span class="inj-name">Chasing win</span><span class="inj-delta" style="color:var(--rcb2)">By 5–7 wickets</span></div>
+      <div class="inj-item"><span class="inj-name">Batting first win</span><span class="inj-delta" style="color:var(--rcb2)">By 20–35 runs</span></div>
+      <div class="inj-item"><span class="inj-name">Most likely scenario</span><span class="inj-delta" style="color:var(--rcb2)">RCB chase ~188 · Kohli anchors</span></div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="stx">THE DEW FACTOR // GUWAHATI SWING VARIABLE</span><div class="sl"></div></div>
+  <div class="dew-card">
+    <div class="dew-title">⚠ BIGGEST MODEL OVERRIDE RISK</div>
+    <div class="dew-txt">Guwahati dew kicks in hard around over 12 of the second innings. Chasing teams have won <strong style="color:var(--warn)">4 of the last 5 completed matches</strong> at Barsapara Stadium. The ball becomes slippery — grip disappears for spinners, Bishnoi's effectiveness drops sharply in the back 8 overs. <br><br>This single factor could override all model features. If the toss winner bowls first, the chasing team gets a significant dew advantage — and both teams know it. Expect both captains to want to field. Whoever loses the toss faces a real headwind. <br><br><strong style="color:var(--warn)">Set the toss in the Prediction tab to see the live probability shift.</strong></div>
+  </div>
+
+  <div class="sec"><span class="stx">KEY PLAYER MATCHUPS</span><div class="sl"></div></div>
+  <div class="matchup-row"><span class="mu-l" style="color:var(--rr2)">Bishnoi (leg-spin · 9.2 form)</span><span class="mu-mid">vs</span><span class="mu-r" style="color:var(--rcb2)">Kohli (rare googlies weakness) → KEY BATTLE</span></div>
+  <div class="matchup-row"><span class="mu-l" style="color:var(--rcb2)">Bhuvneshwar Kumar (swing)</span><span class="mu-mid">vs</span><span class="mu-r" style="color:var(--rr2)">Sooryavanshi (aggressive, young) → WATCH PP</span></div>
+  <div class="matchup-row"><span class="mu-l" style="color:var(--rr2)">Jofra Archer (raw pace)</span><span class="mu-mid">vs</span><span class="mu-r" style="color:var(--rcb2)">Tim David (handles pace, back-foot) → NEUTRAL</span></div>
+  <div class="matchup-row"><span class="mu-l" style="color:var(--rcb2)">Duffy (back-of-length)</span><span class="mu-mid">vs</span><span class="mu-r" style="color:var(--rr2)">Jaiswal (pull shot, top form) → ADVANTAGE RR</span></div>
+  <div class="matchup-row"><span class="mu-l" style="color:var(--rr2)">Jadeja (slow left-arm)</span><span class="mu-mid">vs</span><span class="mu-r" style="color:var(--rcb2)">Padikkal (handles spin well) → NEUTRAL</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: H2H
+═══════════════════════════════════════════ -->
+<div class="panel" id="tab-h2h">
+  <div class="h2h-band">
+    <div class="h2h-stat"><div class="h2h-num" style="color:var(--rcb2)">17</div><div class="h2h-lbl">RCB Wins<br>All-time H2H</div></div>
+    <div class="h2h-stat"><div class="h2h-num" style="color:var(--rr2)">14</div><div class="h2h-lbl">RR Wins<br>All-time H2H</div></div>
+    <div class="h2h-stat"><div class="h2h-num" style="color:var(--t2)">5–2</div><div class="h2h-lbl">RCB Last 7<br>Strong recent edge</div></div>
+    <div class="h2h-stat"><div class="h2h-num" style="color:var(--t2)">34</div><div class="h2h-lbl">Total Matches<br>Since 2008</div></div>
+  </div>
+
+  <div class="sec"><span class="stx">VENUE STATS // BARSAPARA STADIUM · GUWAHATI</span><div class="sl"></div></div>
+  <div class="sc-block">
+    <div class="sc-title">GROUND RECORD (IPL · ALL TEAMS)</div>
+    <div class="sc-row"><span class="sc-lbl">Avg First Innings Score</span><span class="sc-val">175–180</span></div>
+    <div class="sc-row"><span class="sc-lbl">Batting First Wins</span><span class="sc-val">66%</span></div>
+    <div class="sc-row"><span class="sc-lbl">Chasing Wins (recent · last 5)</span><span class="sc-val" style="color:var(--warn)">4 of 5</span></div>
+    <div class="sc-row"><span class="sc-lbl">Highest Total</span><span class="sc-val">199/4 · RR vs DC · 2023</span></div>
+    <div class="sc-row"><span class="sc-lbl">RR Record at Guwahati (IPL 2026)</span><span class="sc-val" style="color:var(--ok)">2W / 0L</span></div>
+    <div class="sc-row"><span class="sc-lbl">Dew Onset</span><span class="sc-val" style="color:var(--warn)">Over 12 of 2nd innings</span></div>
+    <div class="sc-row"><span class="sc-lbl">Toss Winner Bowling (IPL 2026)</span><span class="sc-val">11 of 13 matches</span></div>
+  </div>
+
+  <div class="sec"><span class="stx">PREVIOUS RR vs RCB SCORECARDS</span><div class="sl"></div></div>
+  <div class="sc-block">
+    <div class="sc-title">LAST RR vs RCB MEETING · IPL 2025</div>
+    <div class="sc-row"><span class="sc-lbl">Result</span><span class="sc-val" style="color:var(--rcb2)">RCB Won</span></div>
+    <div class="sc-row"><span class="sc-lbl">Hazlewood (RCB)</span><span class="sc-val">4/32 · match-winner</span></div>
+    <div class="sc-row"><span class="sc-lbl">RR total</span><span class="sc-val">194/9 in 20 overs</span></div>
+  </div>
+
+  <div class="sec"><span class="stx">KEY INDIVIDUAL RECORDS</span><div class="sl"></div></div>
+  <div class="sc-block">
+    <div class="sc-title">IN RR vs RCB FIXTURE</div>
+    <div class="sc-row"><span class="sc-lbl">Kohli runs vs RR</span><span class="sc-val" style="color:var(--rcb2)">896 runs · avg 40+</span></div>
+    <div class="sc-row"><span class="sc-lbl">Jaiswal runs vs RCB</span><span class="sc-val" style="color:var(--rr2)">Strong record · top 3</span></div>
+    <div class="sc-row"><span class="sc-lbl">Jadeja vs RCB</span><span class="sc-val" style="color:var(--rr2)">460 runs · 40 runs to 500</span></div>
+    <div class="sc-row"><span class="sc-lbl">Hazlewood vs RR (IPL 2025)</span><span class="sc-val" style="color:var(--rcb2)">4/32 · ABSENT TONIGHT</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: SQUADS
+═══════════════════════════════════════════ -->
+<div class="panel" id="tab-squads">
+  <div class="sq-split">
+    <!-- RR -->
+    <div class="sqh-half rr-sq">
+      <div class="sqhd"><span class="sqhc">RR</span><span class="sqhl">GUWAHATI · HOME · 3W/3</span></div>
+      <div class="sq-scroll">
+        <div class="sq-sec">BATTING</div>
+        <div class="pr">
+          <div class="pi">YJ</div>
+          <div class="pinfo"><div class="pn">Yashasvi Jaiswal</div><div class="pm">170 runs / 3M · SR 181 · Orange Cap leader</div></div>
+          <div class="spark"><div class="spb" style="height:14px"></div><div class="spb" style="height:14px"></div><div class="spb" style="height:13px"></div></div>
+          <div class="psc">9.6</div><div class="ptg tg-fire">🔥 ELITE</div>
+        </div>
+        <div class="pr">
+          <div class="pi">VS</div>
+          <div class="pinfo"><div class="pn">Vaibhav Sooryavanshi</div><div class="pm">122 runs / 3M · SR 200+ · 17 years old</div></div>
+          <div class="spark"><div class="spb" style="height:14px"></div><div class="spb" style="height:13px"></div><div class="spb" style="height:14px"></div></div>
+          <div class="psc">9.0</div><div class="ptg tg-fire">🔥 HOT</div>
+        </div>
+        <div class="pr">
+          <div class="pi">DJ</div>
+          <div class="pinfo"><div class="pn">Dhruv Jurel (wk)</div><div class="pm">75(42) vs GT · anchor + finisher</div></div>
+          <div class="spark"><div class="spb" style="height:12px"></div><div class="spb" style="height:13px"></div><div class="spb" style="height:14px"></div></div>
+          <div class="psc">8.8</div><div class="ptg tg-hot">HOT</div>
+        </div>
+        <div class="pr">
+          <div class="pi">RP</div>
+          <div class="pinfo"><div class="pn">Riyan Parag (c)</div><div class="pm">Captain · consistent · home record 137 runs Guwahati</div></div>
+          <div class="spark"><div class="spb" style="height:11px"></div><div class="spb" style="height:12px"></div><div class="spb" style="height:11px"></div></div>
+          <div class="psc">7.8</div><div class="ptg tg-ok">MID</div>
+        </div>
+        <div class="pr">
+          <div class="pi">SH</div>
+          <div class="pinfo"><div class="pn">Shimron Hetmyer</div><div class="pm">21 runs from 1000 for RR · death specialist</div></div>
+          <div class="spark"><div class="spb" style="height:10px"></div><div class="spb" style="height:11px"></div><div class="spb" style="height:10px"></div></div>
+          <div class="psc">7.5</div><div class="ptg tg-ok">MID</div>
+        </div>
+        <div class="sq-sec">ALL-ROUNDERS</div>
+        <div class="pr">
+          <div class="pi">RJ</div>
+          <div class="pinfo"><div class="pn">Ravindra Jadeja</div><div class="pm">8 runs from 4000 T20 runs · bat + bowl + field</div></div>
+          <div class="spark"><div class="spb" style="height:12px"></div><div class="spb" style="height:12px"></div><div class="spb" style="height:11px"></div></div>
+          <div class="psc">8.0</div><div class="ptg tg-hot">ALL</div>
+        </div>
+        <div class="pr">
+          <div class="pi">DF</div>
+          <div class="pinfo"><div class="pn">Donovan Ferreira</div><div class="pm">Lower order acceleration</div></div>
+          <div class="spark"><div class="spb" style="height:10px"></div><div class="spb" style="height:10px"></div><div class="spb" style="height:9px"></div></div>
+          <div class="psc">7.2</div><div class="ptg tg-ok">ALL</div>
+        </div>
+        <div class="sq-sec">BOWLING</div>
+        <div class="pr">
+          <div class="pi">RB</div>
+          <div class="pinfo"><div class="pn">Ravi Bishnoi</div><div class="pm">7 wkts / 3M · Purple Cap · leg-spin on grip pitch</div></div>
+          <div class="spark"><div class="spb" style="height:14px"></div><div class="spb" style="height:14px"></div><div class="spb" style="height:13px"></div></div>
+          <div class="psc">9.2</div><div class="ptg tg-fire">🔥 7 WKTS</div>
+        </div>
+        <div class="pr">
+          <div class="pi">JA</div>
+          <div class="pinfo"><div class="pn">Jofra Archer</div><div class="pm">Raw pace · back fit · RR overseas star</div></div>
+          <div class="spark"><div class="spb" style="height:13px"></div><div class="spb" style="height:13px"></div><div class="spb" style="height:14px"></div></div>
+          <div class="psc">8.5</div><div class="ptg tg-hot">▲ PACE</div>
+        </div>
+        <div class="pr">
+          <div class="pi">NB</div>
+          <div class="pinfo"><div class="pn">Nandre Burger</div><div class="pm">5 wkts / 3M · left-arm seam · consistent</div></div>
+          <div class="spark"><div class="spb" style="height:12px"></div><div class="spb" style="height:13px"></div><div class="spb" style="height:12px"></div></div>
+          <div class="psc">8.0</div><div class="ptg tg-hot">▲</div>
+        </div>
+        <div class="pr">
+          <div class="pi">SS</div>
+          <div class="pinfo"><div class="pn">Sandeep Sharma</div><div class="pm">Swing bowler · powerplay specialist</div></div>
+          <div class="spark"><div class="spb" style="height:10px"></div><div class="spb" style="height:10px"></div><div class="spb" style="height:11px"></div></div>
+          <div class="psc">7.0</div><div class="ptg tg-ok">MID</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RCB -->
+    <div class="sqh-half rcb-sq">
+      <div class="sqhd"><span class="sqhc">RCB</span><span class="sqhl">BENGALURU · AWAY · 2W/2</span></div>
+      <div class="sq-scroll">
+        <div class="sq-sec">BATTING</div>
+        <div class="pr">
+          <div class="pi">VK</div>
+          <div class="pinfo"><div class="pn">Virat Kohli</div><div class="pm">69*(38) M1 · 28(18) M2 · 896 vs RR all-time</div></div>
+          <div class="spark"><div class="spb" style="height:14px"></div><div class="spb" style="height:14px"></div><div class="spb" style="height:13px"></div></div>
+          <div class="psc">9.7</div><div class="ptg tg-fire">🔥 ELITE</div>
+        </div>
+        <div class="pr">
+          <div class="pi">PS</div>
+          <div class="pinfo"><div class="pn">Phil Salt</div><div class="pm">46(30) M2 · aggressive opener</div></div>
+          <div class="spark"><div class="spb" style="height:11px"></div><div class="spb" style="height:12px"></div><div class="spb" style="height:11px"></div></div>
+          <div class="psc">7.8</div><div class="ptg tg-ok">MID</div>
+        </div>
+        <div class="pr">
+          <div class="pi">DP</div>
+          <div class="pinfo"><div class="pn">Devdutt Padikkal</div><div class="pm">61(26) M1 · 50(29) M2 · SR 234 both games</div></div>
+          <div class="spark"><div class="spb" style="height:14px"></div><div class="spb" style="height:14px"></div><div class="spb" style="height:14px"></div></div>
+          <div class="psc">9.4</div><div class="ptg tg-fire">🔥 ELITE</div>
+        </div>
+        <div class="pr">
+          <div class="pi">RP</div>
+          <div class="pinfo"><div class="pn">Rajat Patidar (c)</div><div class="pm">48*(19) M2 · captain's knock · 99-run stand with David</div></div>
+          <div class="spark"><div class="spb" style="height:13px"></div><div class="spb" style="height:14px"></div><div class="spb" style="height:13px"></div></div>
+          <div class="psc">8.8</div><div class="ptg tg-hot">HOT</div>
+        </div>
+        <div class="pr">
+          <div class="pi">TD</div>
+          <div class="pinfo"><div class="pn">Tim David</div><div class="pm">70*(25) M2 · 8 sixes · tournament-best finisher</div></div>
+          <div class="spark"><div class="spb" style="height:14px"></div><div class="spb" style="height:13px"></div><div class="spb" style="height:14px"></div></div>
+          <div class="psc">9.2</div><div class="ptg tg-fire">🔥 70* M2</div>
+        </div>
+        <div class="pr">
+          <div class="pi">JS</div>
+          <div class="pinfo"><div class="pn">Jitesh Sharma (wk)</div><div class="pm">Lower order · finisher</div></div>
+          <div class="spark"><div class="spb" style="height:9px"></div><div class="spb" style="height:10px"></div><div class="spb" style="height:9px"></div></div>
+          <div class="psc">7.2</div><div class="ptg tg-ok">MID</div>
+        </div>
+        <div class="sq-sec">ALL-ROUNDERS</div>
+        <div class="pr">
+          <div class="pi">KP</div>
+          <div class="pinfo"><div class="pn">Krunal Pandya</div><div class="pm">2 wkts M2 · 2 stumpings off him · economy 7.5</div></div>
+          <div class="spark"><div class="spb" style="height:12px"></div><div class="spb" style="height:11px"></div><div class="spb" style="height:12px"></div></div>
+          <div class="psc">8.0</div><div class="ptg tg-ok">ALL</div>
+        </div>
+        <div class="pr">
+          <div class="pi">RS</div>
+          <div class="pinfo"><div class="pn">Romario Shepherd</div><div class="pm">3/54 M1 · pace all-rounder</div></div>
+          <div class="spark"><div class="spb" style="height:11px"></div><div class="spb" style="height:10px"></div><div class="spb" style="height:11px"></div></div>
+          <div class="psc">7.5</div><div class="ptg tg-ok">ALL</div>
+        </div>
+        <div class="sq-sec">BOWLING</div>
+        <div class="pr">
+          <div class="pi">BK</div>
+          <div class="pinfo"><div class="pn">Bhuvneshwar Kumar</div><div class="pm">200th IPL wkt M2 · precision · swing early</div></div>
+          <div class="spark"><div class="spb" style="height:12px"></div><div class="spb" style="height:11px"></div><div class="spb" style="height:12px"></div></div>
+          <div class="psc">7.8</div><div class="ptg tg-ok">200 WKTS</div>
+        </div>
+        <div class="pr">
+          <div class="pi">JD</div>
+          <div class="pinfo"><div class="pn">Jacob Duffy</div><div class="pm">Good M1 · leaked M2 · hobbling reported</div></div>
+          <div class="spark"><div class="spb" style="height:11px"></div><div class="spb" style="height:10px"></div><div class="spb" style="height:9px"></div></div>
+          <div class="psc">7.5</div><div class="ptg tg-ok">LEAD PACE</div>
+        </div>
+        <div class="pr">
+          <div class="pi">AS</div>
+          <div class="pinfo"><div class="pn">Abhinandan Singh</div><div class="pm">Young quick · IPL debut season</div></div>
+          <div class="spark"><div class="spb" style="height:9px"></div><div class="spb" style="height:9px"></div><div class="spb" style="height:8px"></div></div>
+          <div class="psc">6.5</div><div class="ptg tg-ok">MID</div>
+        </div>
+        <div class="pr" style="opacity:0.5">
+          <div class="pi absent">JH</div>
+          <div class="pinfo"><div class="pn">Josh Hazlewood</div><div class="pm">Hamstring + Achilles · mid-April return · ABSENT</div></div>
+          <div class="spark"></div>
+          <div class="psc absent">—</div><div class="ptg tg-out">ABSENT</div>
+        </div>
+        <div class="pr" style="opacity:0.5">
+          <div class="pi absent">NT</div>
+          <div class="pinfo"><div class="pn">Nuwan Thushara</div><div class="pm">SLC NOC denied · legal action · ALL SEASON OUT</div></div>
+          <div class="spark"></div>
+          <div class="psc absent">—</div><div class="ptg tg-out">SEASON OUT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: SEASON TRACKER
+═══════════════════════════════════════════ -->
+<div class="panel" id="tab-warroom">
+  <div class="wr-hero">
+    <div class="wr-title">WAR ROOM</div>
+    <div class="wr-sub">AMIT'S MODEL vs CLAUDE'S MODEL · IPL 2026 SEASON TRACKER</div>
+  </div>
+
+  <div class="wr-board">
+    <div class="wr-side amit-side">
+      <div class="wr-name">◈ AMIT'S MODEL</div>
+      <div class="wr-score tied">0</div>
+      <div class="wr-lbl">CORRECT PREDICTIONS</div>
+    </div>
+    <div class="wr-side claude-side">
+      <div class="wr-name">◎ CLAUDE'S MODEL</div>
+      <div class="wr-score tied">0</div>
+      <div class="wr-lbl">CORRECT PREDICTIONS</div>
+    </div>
+  </div>
+
+  <div class="wr-guide">
+    <span class="wr-guide-icon">◆</span>
+    <span class="wr-guide-txt">Each match gets its own prediction page hosted on GitHub Pages. Click <strong>VIEW PREDICTION</strong> to open the full War Room for that match — form engine, squads, H2H, live model breakdown. This page updates every match.</span>
+  </div>
+
+  <div class="sec"><span class="stx">SEASON MATCH LOG // IPL 2026 · RCB FIXTURES</span><div class="sl"></div></div>
+
+  <!-- M1 DONE -->
+  <div class="mc mc-done">
+    <div class="mc-header">
+      <div class="mc-num">M1</div>
+      <div class="mc-teams"><span class="mc-team-r">RCB</span><span class="mc-vs">vs</span><span class="mc-team-o">SRH</span></div>
+      <div class="mc-meta">
+        <span class="mc-date">28 MAR · CHINNASWAMY</span>
+        <span class="mc-result win">RCB WON · 6 WKTS · 26 BALLS</span>
+      </div>
+      <a href="https://amit0257.github.io/Ipl_RCb_SRH_2026_M1/" target="_blank" rel="noopener" class="mc-btn mc-btn-done">VIEW PREDICTION ↗</a>
+    </div>
+    <div class="mc-body">
+      <div class="mc-pred-row">
+        <div class="mc-pred-block"><div class="mc-pred-lbl">◈ AMIT PREDICTED</div><div class="mc-pred-val" style="color:var(--err)">SRH 59.1%</div><span class="badge badge-fail">WRONG ✗</span></div>
+        <div class="mc-divider"></div>
+        <div class="mc-pred-block"><div class="mc-pred-lbl">◎ CLAUDE PREDICTED</div><div class="mc-pred-val" style="color:var(--err)">SRH 75.7%</div><span class="badge badge-fail">WRONG ✗</span></div>
+        <div class="mc-divider"></div>
+        <div class="mc-pred-block"><div class="mc-pred-lbl">MODEL GAP</div><div class="mc-pred-val" style="color:var(--warn)">16.6%</div><span class="mc-pred-note">Amit closer to truth</span></div>
+      </div>
+      <div class="mc-pm"><span class="mc-pm-key">WHY WRONG</span><span class="mc-pm-val">Both overweighted SRH H2H. Underestimated Duffy debut (3/22 POTM) + Kohli form peak. Fix applied in V2: last-match form now 40% weight.</span></div>
+    </div>
+  </div>
+
+  <!-- M2 DONE -->
+  <div class="mc mc-done">
+    <div class="mc-header">
+      <div class="mc-num">M2</div>
+      <div class="mc-teams"><span class="mc-team-r">RCB</span><span class="mc-vs">vs</span><span class="mc-team-o">CSK</span></div>
+      <div class="mc-meta">
+        <span class="mc-date">5 APR · CHINNASWAMY</span>
+        <span class="mc-result win">RCB WON · 43 RUNS · 250/3</span>
+      </div>
+      <a href="https://amit0257.github.io/rcb_vs_csk_2026_prediction/" target="_blank" rel="noopener" class="mc-btn mc-btn-done">VIEW PREDICTION ↗</a>
+    </div>
+    <div class="mc-body">
+      <div class="mc-pred-row">
+        <div class="mc-pred-block"><div class="mc-pred-lbl">◈ AMIT PREDICTED</div><div class="mc-pred-val" style="color:var(--ok)">RCB 65.3%</div><span class="badge badge-ok">CORRECT ✓</span></div>
+        <div class="mc-divider"></div>
+        <div class="mc-pred-block"><div class="mc-pred-lbl">◎ CLAUDE PREDICTED</div><div class="mc-pred-val" style="color:var(--ok)">RCB 57.4%</div><span class="badge badge-ok">CORRECT ✓</span></div>
+        <div class="mc-divider"></div>
+        <div class="mc-pred-block"><div class="mc-pred-lbl">MODEL GAP</div><div class="mc-pred-val" style="color:var(--warn)">7.9%</div><span class="mc-pred-note">Both called RCB ✓</span></div>
+      </div>
+      <div class="mc-pm"><span class="mc-pm-key">KEY INSIGHT</span><span class="mc-pm-val">Both models called correct direction. Gap shrunk 16.6% → 7.9%. Tim David 70*(25) was the margin driver — neither model fully priced in that ceiling.</span></div>
+    </div>
+  </div>
+
+  <!-- M3 CURRENT -->
+  <div class="mc mc-current">
+    <div class="mc-header">
+      <div class="mc-num">M3</div>
+      <div class="mc-teams"><span class="mc-team-rr" style="font-family:var(--head);font-size:18px;font-weight:800;letter-spacing:1px">RR</span><span class="mc-vs">vs</span><span class="mc-team-r">RCB</span></div>
+      <div class="mc-meta">
+        <span class="mc-date">10 APR · GUWAHATI · BARSAPARA</span>
+        <span class="mc-result pending">MATCH TODAY · 19:30 IST ◈</span>
+      </div>
+      <span class="mc-btn mc-btn-current">YOU ARE HERE ◈</span>
+    </div>
+    <div class="mc-body">
+      <div class="mc-pred-row">
+        <div class="mc-pred-block"><div class="mc-pred-lbl">◈ AMIT PREDICTED</div><div class="mc-pred-val" style="color:var(--rr2)">RR 55.8%</div><span class="badge badge-pend">PENDING →</span></div>
+        <div class="mc-divider"></div>
+        <div class="mc-pred-block"><div class="mc-pred-lbl">◎ CLAUDE PREDICTED</div><div class="mc-pred-val" style="color:var(--rr2)">RR 59.3%</div><span class="badge badge-pend">PENDING →</span></div>
+        <div class="mc-divider"></div>
+        <div class="mc-pred-block"><div class="mc-pred-lbl">MODEL GAP</div><div class="mc-pred-val" style="color:var(--warn)">3.5%</div><span class="mc-pred-note">Both call RR · Tightest gap</span></div>
+      </div>
+      <div class="mc-pm"><span class="mc-pm-key">KEY INSIGHT</span><span class="mc-pm-val">First match away from Chinnaswamy for RCB. Hazlewood absent = −6.7% for RCB per counterfactual engine. Dew factor at Guwahati is the swing variable. Season trend: 16.6% → 7.9% → 3.5%.</span></div>
+    </div>
+  </div>
+
+  <!-- M4 UPCOMING -->
+  <div class="mc mc-upcoming">
+    <div class="mc-header">
+      <div class="mc-num">M4</div>
+      <div class="mc-teams"><span class="mc-team-r">RCB</span><span class="mc-vs">vs</span><span class="mc-team-o" style="color:var(--t2)">TBD</span></div>
+      <div class="mc-meta">
+        <span class="mc-date">UPCOMING · SCHEDULE TBD</span>
+        <span class="mc-result" style="color:var(--t3)">AWAITING</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="stx">M2 POST-MORTEM // RCB vs CSK DEEP ANALYSIS</span><div class="sl"></div></div>
+  <div class="wr-pm">
+    <div class="pm-title">RCB vs CSK · 5 APR · BOTH MODELS CORRECT</div>
+    <div class="pm-row"><span class="pm-key">ACTUAL RESULT</span><span class="pm-val" style="color:var(--rcb2)">RCB 250/3 · CSK 207 all out. Tim David 70*(25) — 8 sixes. Bhuvneshwar 200th IPL wicket.</span></div>
+    <div class="pm-row"><span class="pm-key">AMIT PREDICTED</span><span class="pm-val" style="color:var(--ok)">RCB 65.3% — correct direction. RCB won convincingly by 43 runs.</span></div>
+    <div class="pm-row"><span class="pm-key">CLAUDE PREDICTED</span><span class="pm-val" style="color:var(--ok)">RCB 57.4% — correct direction. More conservative, but right.</span></div>
+    <div class="pm-row"><span class="pm-key">WHAT NEITHER PRICED</span><span class="pm-val">Tim David's 70*(25) was generational finishing. Patidar + David's 99-run stand in 35 balls is un-modellable. RCB's 250 was their 3rd highest IPL total ever.</span></div>
+    <div class="pm-row"><span class="pm-key">FIX FOR M3</span><span class="pm-val">Added counterfactual engine (player absence quantification) + score prediction layer. V3 also uses dual-K Elo (K=48 for 2026 matches) and home/away form splits.</span></div>
+  </div>
+
+  <div class="wr-narrative">
+    <div class="wr-narrative-lbl">WAR ROOM SEASON NARRATIVE</div>
+    <div class="wr-narrative-txt">M1 both wrong. M2 both right. M3: both call RR but with only 3.5% separation — closest call of the season. The models are learning. The gap is closing. The disagreement is now margin, not direction. That's progress.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: ABOUT
+═══════════════════════════════════════════ -->
+<div class="panel" id="tab-about">
+  <div class="about-hero">
+    <div class="about-title">IPL 2026 WAR ROOM</div>
+    <div class="about-sub">MATCH PREDICTION ENGINE · RR vs RCB · 10 APRIL 2026 · MATCH 3</div>
+    <div class="about-badge">◈ AMIT PANDIT · DATA SCIENTIST · LULU RETAIL · BENGALURU</div>
+  </div>
+
+  <div class="about-stats">
+    <div class="about-stat"><div class="about-stat-num">278K</div><div class="about-stat-lbl">Deliveries Analysed</div></div>
+    <div class="about-stat"><div class="about-stat-num">1,169</div><div class="about-stat-lbl">IPL Matches</div></div>
+    <div class="about-stat"><div class="about-stat-num">52.7%</div><div class="about-stat-lbl">Amit CV Accuracy</div></div>
+    <div class="about-stat"><div class="about-stat-num">3.5%</div><div class="about-stat-lbl">M3 Model Gap</div></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-card-icon">🗄️</div>
+      <div class="about-card-title">DATA SOURCES</div>
+      <div class="about-card-body">
+        <strong>Kaggle IPL Dataset</strong> — 1,090 matches (2008–2024), deliveries + results<br>
+        <strong>Cricsheet IPL JSON</strong> — 1,169 matches incl. IPL 2025, 278K ball-by-ball<br>
+        <strong>M1–M2 Scorecards</strong> — RCB vs SRH · RCB vs CSK<br>
+        <strong>Injury reports</strong> — ESPNcricinfo + franchise announcements
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">◈</div>
+      <div class="about-card-title">NEW M3: COUNTERFACTUAL ENGINE</div>
+      <div class="about-card-body">
+        <strong>Formula:</strong> Run model twice — with player X and without<br>
+        Surface probability delta + driver breakdown<br>
+        <strong>Tonight:</strong> Hazlewood IN (50.9%) vs Duffy leads (44.2%)<br>
+        <strong>Impact:</strong> −6.7% · split by bowl strength, form, suppression, dew<br>
+        Reusable every match — different player, different delta
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">▲</div>
+      <div class="about-card-title">ELO V3 (DUAL-K)</div>
+      <div class="about-card-body">
+        <strong>Old:</strong> K=32 constant for all matches<br>
+        <strong>New:</strong> K=32 historical · K=48 for IPL 2026 matches<br>
+        2026 results update Elo faster without losing calibration<br>
+        <strong>RR 2026 impact:</strong> +20 Elo pts vs K=32 baseline<br>
+        Captures in-season momentum more accurately
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">◉</div>
+      <div class="about-card-title">SCORE PREDICTION (NEW)</div>
+      <div class="about-card-body">
+        <strong>RR bat first:</strong> 178–198 · central 188<br>
+        <strong>RCB bat first:</strong> 182–205 · central 192<br>
+        XGBoost Regressor on first innings totals by venue + team form<br>
+        Margin bands: RR win by 15–28 runs · RCB win by 5–7 wkts<br>
+        Error bars intentional — T20 variance is real
+      </div>
+    </div>
+  </div>
+
+  <div class="about-models">
+    <div class="sec" style="padding:0 0 0 0;border:none;background:none;margin-bottom:0"><span class="stx">THE TWO MODELS</span><div class="sl"></div></div>
+    <div class="about-model-row">
+      <div class="about-model-card amit">
+        <div class="about-model-name">◈ AMIT'S MODEL V3</div>
+        <div class="about-model-spec">
+          <strong>Algorithm:</strong> XGBoost + Random Forest Ensemble<br>
+          <strong>Training:</strong> Kaggle IPL 2008–2024 (1,090 matches)<br>
+          <strong>Features:</strong> 22 — Elo dual-K, home/away form split, counterfactual<br>
+          <strong>Form weight:</strong> 60% base + 40% last match<br>
+          <strong>CV Accuracy:</strong> 52.7% ± 1.8% (5-fold)<br>
+          <strong>M3 Prediction:</strong> RR 55.8% · RCB 44.2%
+        </div>
+      </div>
+      <div class="about-model-card claude">
+        <div class="about-model-name">◎ CLAUDE'S MODEL</div>
+        <div class="about-model-spec">
+          <strong>Algorithm:</strong> Gradient Boosting + Random Forest<br>
+          <strong>Training:</strong> Cricsheet IPL + T20 Intl (1,169 matches)<br>
+          <strong>Features:</strong> 20 — higher H2H weight than Amit's model<br>
+          <strong>Form weight:</strong> 30% last match (more conservative)<br>
+          <strong>CV Accuracy:</strong> 49.0% ± 3.2% (5-fold)<br>
+          <strong>M3 Prediction:</strong> RR 59.3% · RCB 40.7%
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-footer">
+    <div class="about-footer-txt">
+      Built as part of a LinkedIn content series on practical ML in sports analytics.<br>
+      Season-long project: prediction accuracy tracked across all IPL 2026 RCB matches.<br><br>
+      <strong>Stack:</strong> Python · XGBoost · scikit-learn · Cricsheet · Kaggle IPL · Vanilla HTML/CSS/JS<br>
+      <strong>Follow:</strong> Amit Pandit · Data Scientist · Lulu Retail · Bengaluru
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ═══ TAB SWITCH ═══
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+// ═══ MODEL TOGGLE ═══
+let claudeMode=false;
+function toggleMode(){claudeMode=!claudeMode;applyMode();}
+function applyMode(){
+  const tog=document.getElementById('tog');
+  const ll=document.getElementById('lbl-l'),lr=document.getElementById('lbl-r');
+  document.getElementById('ml-mode').style.display=claudeMode?'none':'block';
+  document.getElementById('wt-mode').style.display=claudeMode?'block':'none';
+  tog.className='ptog-track'+(claudeMode?' on':'');
+  ll.className='ptog-opt'+(!claudeMode?' active-l':'');
+  lr.className='ptog-opt'+(claudeMode?' active-r':'');
+  const rrA=parseFloat(document.getElementById('amit-rr').textContent);
+  const rcbA=parseFloat(document.getElementById('amit-rcb').textContent);
+  const rrC=parseFloat(document.getElementById('cl-rr').textContent);
+  const rcbC=parseFloat(document.getElementById('cl-rcb').textContent);
+  if(!claudeMode){
+    document.getElementById('bar-rr').style.width=rrA+'%';
+    document.getElementById('bar-rcb').style.width=rcbA+'%';
+    document.getElementById('bar-rr-pct').textContent=rrA.toFixed(1)+'%';
+    document.getElementById('bar-rcb-pct').textContent=rcbA.toFixed(1)+'%';
+  } else {
+    document.getElementById('bar-rr').style.width=rrC+'%';
+    document.getElementById('bar-rcb').style.width=rcbC+'%';
+    document.getElementById('bar-rr-pct').textContent=rrC.toFixed(1)+'%';
+    document.getElementById('bar-rcb-pct').textContent=rcbC.toFixed(1)+'%';
+  }
+}
+
+// ═══ TOSS COMPUTE ═══
+// Base: RR 55.8% Amit, RR 59.3% Claude
+// Guwahati: chasing wins 4 of 5 → toss winner bowling gives chase advantage to opponent
+// BUT RR are better at home chasing too, so: net toss adj favours chaser
+const BASE={rr_amit:55.8,rcb_amit:44.2,rr_cl:59.3,rcb_cl:40.7};
+const TOSS={
+  none:    {rr_a:0,   rcb_a:0,   rr_c:0,   rcb_c:0,   as:'Toss pending',           cs:'Toss pending'},
+  rr_field:{rr_a:+3.2,rcb_a:-3.2,rr_c:+3.0,rcb_c:-3.0,as:'RR bowl · RCB chase · RCB dew advantage offset by RR home',cs:'RR bowl · chasing suits RCB form'},
+  rr_bat:  {rr_a:-3.5,rcb_a:+3.5,rr_c:-3.2,rcb_c:+3.2,as:'RR bat · RCB get dew chase · disadvantage for RR',cs:'RCB chase in dew · big advantage'},
+  rcb_field:{rr_a:-2.8,rcb_a:+2.8,rr_c:-2.6,rcb_c:+2.6,as:'RCB bowl · RR chase at HOME · home dew advantage',cs:'RR chase at home · dew helps RR too'},
+  rcb_bat: {rr_a:+2.5,rcb_a:-2.5,rr_c:+2.2,rcb_c:-2.2,as:'RCB bat · RR get dew chase advantage',cs:'RR chase in dew · strong home advantage'},
+};
+
+function clamp(v){return Math.max(5,Math.min(95,v));}
+function fmt(v){return v.toFixed(1)+'%';}
+
+function compute(){
+  const t=document.getElementById('toss-sel').value;
+  const adj=TOSS[t];
+  const rrA=clamp(BASE.rr_amit+adj.rr_a);
+  const rcbA=clamp(BASE.rcb_amit+adj.rcb_a);
+  const rrC=clamp(BASE.rr_cl+adj.rr_c);
+  const rcbC=clamp(BASE.rcb_cl+adj.rcb_c);
+
+  // Update Amit model display
+  document.getElementById('amit-rr').textContent=fmt(rrA);
+  document.getElementById('amit-rcb').textContent=fmt(rcbA);
+  document.getElementById('amit-rr-sub').innerHTML='Elo 1568 · Home ground · 3W streak<br>'+adj.as;
+  document.getElementById('amit-rcb-sub').innerHTML='Elo 1548 · First away game · No Hazlewood<br>'+adj.as;
+  document.getElementById('amit-toss-val').textContent=t==='none'?'AWAITING TOSS':adj.rr_a>0?'+'+adj.rr_a.toFixed(1)+'% RR':adj.rr_a.toFixed(1)+'% RR';
+  document.getElementById('amit-toss-val').className='inj-delta '+(t==='none'?'neu':adj.rr_a>0?'pos':'neg');
+  document.getElementById('amit-final-val').textContent='RR '+fmt(rrA);
+
+  // Update Claude model display
+  document.getElementById('cl-rr').textContent=fmt(rrC);
+  document.getElementById('cl-rcb').textContent=fmt(rcbC);
+  document.getElementById('cl-rr-sub').innerHTML='Higher H2H correction · Home advantage<br>'+adj.cs;
+  document.getElementById('cl-rcb-sub').innerHTML='First away game · Bowling depth thin<br>'+adj.cs;
+  document.getElementById('cl-toss-val').textContent=t==='none'?'AWAITING TOSS':adj.rr_c>0?'+'+adj.rr_c.toFixed(1)+'% RR':adj.rr_c.toFixed(1)+'% RR';
+  document.getElementById('cl-final-val').textContent='RR '+fmt(rrC);
+
+  // Update bar based on current mode
+  const activeRR=claudeMode?rrC:rrA;
+  const activeRCB=claudeMode?rcbC:rcbA;
+  document.getElementById('bar-rr').style.width=activeRR+'%';
+  document.getElementById('bar-rcb').style.width=activeRCB+'%';
+  document.getElementById('bar-rr-pct').textContent=fmt(activeRR);
+  document.getElementById('bar-rcb-pct').textContent=fmt(activeRCB);
+
+  // Update centre vertical bar chart
+  document.getElementById('vbr').style.height=rrA+'%';
+  document.getElementById('vbs').style.height=rcbA+'%';
+
+  // Update header centre pct
+  document.getElementById('ctr-pct').textContent=fmt(rrA);
+
+  // Update verdict
+  const winner=rrA>rcbA?'RR':'RCB';
+  const gap=Math.abs(rrA-rcbA);
+  const conf=gap>10?'HIGH CONFIDENCE':gap>5?'MODERATE CONFIDENCE':'CLOSE CALL';
+  document.getElementById('vt').textContent=winner+' FAVOURITES — '+conf.split(' ')[0]+' · '+Math.round(gap)+'% EDGE';
+}
+</script>
+</body>
+</html>
